@@ -26,7 +26,7 @@ export function demoIcon(path) {
   if (!a) return null;
   const c = document.createElement("canvas"); c.width = c.height = 256;
   const x = c.getContext("2d"), g = x.createLinearGradient(0, 0, 0, 256);
-  g.addColorStop(0, a[3]); g.addColorStop(1, `color-mix(in srgb, ${a[3]} 72%, black)`);
+  g.addColorStop(0, a[3]); g.addColorStop(1, `rgb(${[1, 3, 5].map((i) => Math.round(parseInt(a[3].slice(i, i + 2), 16) * 0.72))})`);
   x.fillStyle = g; x.beginPath(); x.roundRect(6, 6, 244, 244, 58); x.fill();
   x.fillStyle = x.strokeStyle = "#fff8ec"; x.lineWidth = 17; x.lineCap = x.lineJoin = "round";
   GLYPH[path](x);

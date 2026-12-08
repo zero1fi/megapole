@@ -71,7 +71,7 @@ input[type=range] { width: 100%; height: 34px; accent-color: var(--ambre); curso
 #fenetre button:hover { background: var(--rouge); }
 #fenetre svg { display: block; width: 100%; height: clamp(150px, 26vh, 260px); }
 .compteur { display: flex; align-items: baseline; gap: .6rem; margin-top: 1.2rem; }
-.compteur b { font: 900 3.6rem/1 var(--titre); color: var(--ambre); font-variant-numeric: tabular-nums; min-width: 1.6em; }
+.compteur b { font: 900 3.6rem/1 var(--titre); color: var(--ambre); font-variant-numeric: tabular-nums; min-width: 1.05em; }
 
 /* ---------- Qualite : la barre est la part de carte graphique ---------- */
 .niveaux { list-style: none; padding: 0; margin-top: 1rem; display: grid; gap: .6rem; }
