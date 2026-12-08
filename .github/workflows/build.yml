@@ -1,0 +1,63 @@
+name: Megapole
+on:
+  push:
+    branches: [main]
+    paths: ["src-tauri/**", "web/**", "ui/**", "package*.json", ".github/workflows/**"]
+    tags: ["v*"]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: src-tauri }
+      - run: npm ci
+      - run: npm run build
+      - run: mkdir out; cp src-tauri/target/release/bundle/nsis/*-setup.exe out/Megapole-windows.exe
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: out }
+
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: src-tauri }
+      - run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf xdg-utils file xvfb openbox xterm mousepad dbus-x11 imagemagick x11-utils wmctrl xdotool
+      - run: npm ci
+      - run: npm run build
+      - run: cargo test --release
+        working-directory: src-tauri
+      - run: mkdir out && cp src-tauri/target/release/bundle/appimage/*.AppImage out/Megapole-linux.AppImage && cp src-tauri/target/release/bundle/deb/*.deb out/Megapole-linux.deb
+      - name: Essai sur un bureau virtuel
+        run: bash .github/essai-linux.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: linux, path: out }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: essai-linux, path: essai }
+
+  publier:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out, pattern: "{windows,linux}", merge-multiple: true }
+      - run: ls -la out && gh release create "$GITHUB_REF_NAME" out/* --title "Mégapole ${GITHUB_REF_NAME#v}" --notes-file .github/notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

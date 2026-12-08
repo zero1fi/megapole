@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mégapole</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  html, body { height: 100%; overflow: hidden; background: #0b1530; font: 14px/1.35 "Segoe UI Variable Text", "Segoe UI", sans-serif; color: #f3ead9; user-select: none }
+  canvas { display: block }
+  #tip, #card { position: fixed; background: #0a1226e8; border: 1px solid #f3ead92e; border-radius: 4px }
+  #tip { padding: 5px 10px; font-weight: 600; pointer-events: none; white-space: nowrap }
+  #card { width: 264px; padding: 16px 18px }
+  #card h1 { font-size: 17px; line-height: 1.2; margin-bottom: 10px; overflow-wrap: anywhere }
+  #card dl div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; border-top: 1px solid #f3ead91f }
+  #card dt { color: #b9b7bd }
+  #card dd { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums }
+  #card .odd { color: #ff9c84; margin-bottom: 10px }
+  #card .path { font-size: 12px; color: #b9b7bd; overflow-wrap: anywhere; margin-bottom: 10px }
+  #card footer { display: flex; gap: 8px; margin-top: 12px }
+  #card button { flex: 1; padding: 8px; border: 0; border-radius: 3px; font: inherit; font-weight: 600; color: #f3ead9; background: #ffffff1c }
+  #card button.over { background: #ffffff36 }
+  #card button.red { background: #b3271e }
+  #card button.red.over { background: #d6382d }
+  [hidden] { display: none !important }
+</style>
+</head>
+<body>
+<div id="tip" hidden></div>
+<div id="card" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

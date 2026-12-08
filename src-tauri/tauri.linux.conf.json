@@ -1,0 +1,10 @@
+{
+  "app": {
+    "windows": [{
+      "label": "main", "title": "Megapole", "width": 1280, "height": 720,
+      "decorations": false, "shadow": false, "resizable": true,
+      "skipTaskbar": true, "focus": false, "visible": false, "backgroundColor": "#0b1530"
+    }]
+  },
+  "bundle": { "targets": ["appimage", "deb"] }
+}
