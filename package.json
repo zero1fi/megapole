@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "web": "esbuild web/main.js --bundle --minify --format=iife --outfile=ui/app.js",
+    "site": "esbuild web/site.js --bundle --minify --format=iife --outfile=docs/ville.js",
     "build": "npm run web && tauri build"
   },
   "dependencies": {

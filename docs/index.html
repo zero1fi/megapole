@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mégapole</title>
+<meta name="description" content="Mégapole, le fond d'écran 3D où chaque appli ouverte est une tour. Gratuit, pour Windows et Linux.">
+<meta name="theme-color" content="#081026">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mégapole : ton PC est une ville">
+<meta property="og:description" content="Un fond d'écran 3D vivant, gratuit, pour Windows et Linux.">
+<meta property="og:url" content="https://zero1fi.github.io/megapole/">
+<meta property="og:image" content="https://zero1fi.github.io/megapole/img/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800;900&family=Overpass:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="ville" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M2 4.6 10.6 3.4v8.1H2zM11.8 3.2 22 1.8v9.7H11.8zM2 12.6h8.6v8.1L2 19.5zM11.8 12.6H22v9.7l-10.2-1.4z"/></symbol>
+  <symbol id="lin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3 4h18v16H3zM7 9l3.5 3L7 15M13 15.5h4"/></symbol>
+  <symbol id="tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3M7.5 7 12 2.8 16.5 7M5 12v8.5h14V12"/></symbol>
+</svg>
+
+<header>
+  <a class="logo" href="#haut"><img src="favicon.svg" alt="" width="40" height="40"><span>Mégapole</span></a>
+  <a href="guide.html" data-t="navGuide"></a>
+  <a class="hide" href="https://github.com/zero1fi/megapole">GitHub</a>
+  <a class="btn s hide" href="#telecharger" data-t="navGet"></a>
+</header>
+
+<main id="haut">
+  <section class="hero" data-hour="16.6" data-eye="0,20,96" data-look="2,28,-10">
+    <h1 data-t="h1"></h1>
+    <p data-t="intro"></p>
+    <div class="row">
+      <button class="btn" id="partage" hidden><svg><use href="#tel"/></svg><span data-t="share"></span></button>
+      <a class="btn pc" data-os="win" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-windows.exe"><svg><use href="#win"/></svg><span data-t="getWin"></span></a>
+      <a class="btn b pc" data-os="lin" href="#telecharger"><svg><use href="#lin"/></svg><span data-t="getLin"></span></a>
+      <a class="btn b mobile" href="#tours" data-t="visit" hidden></a>
+    </div>
+  </section>
+
+  <section class="route" id="tours" data-hour="17.2" data-eye="-10,17,60" data-look="2,16,-12" data-side="-1">
+    <div class="panneau">
+      <span class="heure"></span>
+      <h2 data-t="towersH"></h2>
+      <p data-t="towersP"></p>
+      <div class="row"><button class="btn s" id="ouvrir" data-t="open"></button><button class="btn s b" id="fermer" data-t="close"></button></div>
+    </div>
+  </section>
+
+  <section class="route d" data-hour="19.5" data-eye="-20,15,40" data-look="-38,7,-14" data-side="1">
+    <div class="panneau">
+      <span class="heure"></span>
+      <h2 data-t="roadH"></h2>
+      <p data-t="roadP"></p>
+      <p class="note" data-t="roadN"></p>
+    </div>
+  </section>
+
+  <section class="route" data-hour="21.5" data-eye="24,9,50" data-look="33,9,14" data-side="-1">
+    <div class="panneau">
+      <span class="heure"></span>
+      <h2 data-t="wheelH"></h2>
+      <p data-t="wheelP"></p>
+      <div class="jauge"><label for="cpu"><span data-t="wheelL"></span><span id="cpuv">25 %</span></label><input type="range" id="cpu" min="0" max="100" value="25"></div>
+    </div>
+  </section>
+
+  <section class="route d" id="jeu" data-hour="23" data-eye="8,22,84" data-look="2,15,-10" data-side="1">
+    <div class="panneau">
+      <span class="heure"></span>
+      <h2 data-t="pauseH"></h2>
+      <p data-t="pauseP"></p>
+      <div class="compteur"><b id="fps">0</b><span data-t="fps"></span></div>
+      <div class="row"><button class="btn s" id="pause" aria-pressed="false" data-t="pauseOn"></button></div>
+    </div>
+  </section>
+
+  <section class="route" data-hour="29" data-eye="12,10,66" data-look="4,13,-10" data-side="-1">
+    <div class="panneau haut">
+      <span class="heure"></span>
+      <h2 data-t="qualH"></h2>
+      <p data-t="qualP"></p>
+      <ul class="niveaux">
+        <li><div><span data-t="q1"></span><span data-n="1.8"></span></div><i style="--v:1.8"></i><small data-t="q1d"></small></li>
+        <li><div><span data-t="q2"></span><span data-n="8"></span></div><i style="--v:8"></i><small data-t="q2d"></small></li>
+        <li><div><span data-t="q3"></span><span data-n="11.4"></span></div><i style="--v:11.4"></i><small data-t="q3d"></small></li>
+        <li><div><span data-t="q4"></span><span data-n="42.7"></span></div><i style="--v:42.7"></i><small data-t="q4d"></small></li>
+      </ul>
+      <p class="note" style="margin-top:1.1rem" data-t="qualN"></p>
+    </div>
+  </section>
+
+  <section class="fin" id="telecharger" data-hour="33.2" data-eye="-4,22,96" data-look="2,10,-10">
+    <h2 data-t="getH"></h2>
+    <div class="portique">
+      <div class="panneau">
+        <h3><svg><use href="#win"/></svg>Windows</h3>
+        <p data-t="winP"></p>
+        <div class="row"><a class="btn" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-windows.exe" data-t="get"></a></div>
+      </div>
+      <div class="panneau">
+        <h3><svg><use href="#lin"/></svg>Linux <em data-t="beta"></em></h3>
+        <p data-t="linP"></p>
+        <div class="row"><a class="btn" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-linux.AppImage">AppImage</a><a class="btn b" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-linux.deb">.deb</a></div>
+      </div>
+    </div>
+    <p class="prive" data-t="private"></p>
+  </section>
+</main>
+
+<div id="fenetre" hidden>
+  <div><span data-t="game"></span><button data-label="closeWin">×</button></div>
+  <svg viewBox="0 0 660 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path fill="#2b2148" d="M0 0h660v220H0z"/><path fill="#43306b" d="M0 150 90 80l70 60 110-100 120 110 80-60 190 90v80H0z"/>
+    <path fill="#5fae5a" d="M0 176h260v44H0zM330 176h330v44H330z"/><path fill="#7fd077" d="M0 176h260v9H0zM330 176h330v9H330z"/>
+    <path fill="#f2c230" d="M280 96h20v20h-20zM308 84h20v20h-20zM336 96h20v20h-20z"/><path fill="#e8453c" d="M196 118h34v14h-34zM190 132h46v24h-46zM196 156h12v20h-12zM220 156h12v20h-12z"/><path fill="#fff" d="M214 136h8v8h-8z"/>
+  </svg>
+</div>
+
+<footer>
+  <a href="guide.html" data-t="navGuide"></a>
+  <a href="https://github.com/zero1fi/megapole">GitHub</a>
+  <a href="https://zero1fi.github.io/">zero1fi</a>
+  <p data-h="credits"></p>
+</footer>
+<script src="texte.js"></script>
+<script src="ville.js" defer></script>
+</body>
+</html>

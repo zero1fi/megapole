@@ -98,12 +98,14 @@ pub fn is_app(path: &str) -> bool {
         "openbox", "mutter", "cinnamon", "systemd", "dbus-daemon", "pipewire", "wireplumber", "megapole",
     ];
     path.starts_with('/')
+        // Le moteur de page de Megapole
+        && !is_helper(&file_name(path))
         && !["/usr/libexec/", "/usr/sbin/", "/sbin/", "/usr/lib/systemd/"].iter().any(|d| path.starts_with(d))
         && !SYSTEM.contains(&file_name(path).as_str())
 }
 
 pub fn is_odd(path: &str) -> bool {
-    let appimage = path.starts_with("/tmp/.mount_");
+    let appimage = path.starts_with("/tmp/.mount_") || path.starts_with("/tmp/appimage_extracted");
     !appimage && (path.starts_with("/tmp/") || path.contains("/Downloads/") || path.contains("/Téléchargements/"))
 }
 
@@ -286,6 +288,7 @@ mod tests {
     fn tri_des_applis() {
         assert!(is_app("/usr/lib/firefox/firefox"));
         assert!(!is_app("/usr/bin/gnome-shell"));
+        assert!(!is_app("/usr/lib/webkit2gtk-4.1/WebKitWebProcess"));
         assert!(is_odd("/home/x/Downloads/jeu"));
         assert!(!is_odd("/tmp/.mount_abc/appli"));
     }

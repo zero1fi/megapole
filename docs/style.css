@@ -1,0 +1,132 @@
+:root {
+  --nuit: #081026; --nuit2: #0f1c44; --creme: #f3ead9; --creme2: #c9c6c4; --ambre: #ffb45e; --bleu: #12428f; --bleu2: #0d3273; --rouge: #c8432f;
+  --out: cubic-bezier(.16, 1, .3, 1); --r: 18px;
+  --titre: "Big Shoulders", "Big Shoulders Display", Impact, sans-serif; --texte: "Overpass", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--nuit); color: var(--creme); font: 400 1.08rem/1.6 var(--texte); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ambre); outline-offset: 4px; border-radius: 6px; }
+
+/* ---------- La ville, derriere tout ---------- */
+#ville { position: fixed; inset: 0; height: 100lvh; z-index: -1; background: url(img/soir.webp) center / cover var(--nuit); }
+#ville canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s; }
+#ville.ok canvas { opacity: 1; }
+#ville::after { content: ""; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(rgb(8 16 38 / .62), transparent); }
+
+/* ---------- Barre ---------- */
+header { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; gap: 1.6rem; padding: 1rem clamp(1rem, 4vw, 3rem); }
+header::before { content: ""; position: absolute; inset: 0 0 -26px; z-index: -1; background: linear-gradient(rgb(8 16 38 / .88), rgb(8 16 38 / .6) 60%, transparent); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); opacity: 0; transition: opacity .4s; }
+header.bas::before { opacity: 1; }
+.logo { display: flex; align-items: center; gap: .65rem; margin-right: auto; font: 800 1.55rem/1 var(--titre); letter-spacing: .02em; text-transform: uppercase; text-decoration: none; }
+.logo svg, .logo img { width: 40px; height: 40px; border-radius: 10px; }
+header a:not(.logo, .btn) { font-weight: 700; text-decoration: none; text-underline-offset: 6px; text-shadow: 0 1px 8px rgb(8 16 38 / .8); }
+header a:not(.logo, .btn):hover { text-decoration: underline 3px var(--ambre); }
+
+/* ---------- Boutons ---------- */
+[hidden] { display: none !important; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 54px; padding: .5rem 1.35rem; border: 0; border-radius: 12px; background: var(--ambre); color: #241404; font: 800 1.08rem/1.15 var(--texte); text-decoration: none; cursor: pointer; box-shadow: 0 10px 30px rgb(255 180 94 / .28); transition: transform .35s var(--out), box-shadow .35s var(--out), background .2s; }
+.btn:hover { transform: translateY(-3px); background: #ffc57f; box-shadow: 0 16px 44px rgb(255 180 94 / .5); }
+.btn:active { transform: translateY(0); }
+.btn.b { background: transparent; color: var(--creme); box-shadow: inset 0 0 0 2px rgb(243 234 217 / .65); }
+.btn.b:hover { background: var(--creme); color: var(--bleu2); }
+.btn.s { min-height: 44px; font-size: 1rem; }
+.btn:disabled { opacity: .4; pointer-events: none; }
+.btn svg { width: 22px; height: 22px; flex: none; }
+.row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; align-items: center; }
+
+/* ---------- Ouverture ---------- */
+h2 { line-height: 1.04 !important; }
+h1, h2 { font-family: var(--titre); font-weight: 900; line-height: .95; text-transform: uppercase; text-wrap: balance; }
+.hero { min-height: 135vh; padding: 13vh clamp(1rem, 4vw, 3rem) 0; text-align: center; }
+.hero h1 { font-size: clamp(3.6rem, 9.6vw, 10.5rem); letter-spacing: -.015em; text-shadow: 0 4px 50px rgb(60 20 40 / .55); }
+.hero p { max-width: 35rem; margin: 1.3rem auto 0; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; text-shadow: 0 1px 16px rgb(40 12 40 / .95), 0 0 4px rgb(40 12 40 / .6); text-wrap: pretty; }
+.hero .row { justify-content: center; }
+.hero .b { background: rgb(18 30 72 / .72); }
+
+/* ---------- Panneaux d'autoroute ---------- */
+.route { overflow: clip; min-height: 170vh; padding: 0 clamp(1rem, 6vw, 6rem); display: flex; }
+.route.d { justify-content: flex-end; }
+.panneau { position: sticky; top: calc(50vh - 190px); align-self: flex-start; margin: 55vh 0 45vh; width: min(100%, 33rem); padding: 2.1rem 2.2rem 2.2rem; border-radius: var(--r); background: linear-gradient(160deg, #1a50a8, var(--bleu) 45%, var(--bleu2)); box-shadow: inset 0 0 0 5px var(--bleu2), inset 0 0 0 8px var(--creme), 0 30px 80px rgb(2 6 20 / .55); }
+.panneau.haut { top: max(84px, calc(50vh - 320px)); width: min(100%, 37rem); }
+/* Les deux poteaux */
+.panneau::before, .panneau::after { content: ""; position: absolute; z-index: -1; top: 100%; width: 13px; height: 110vh; background: linear-gradient(90deg, #454c5c, #9aa2b1 45%, #565e6e); }
+.panneau::before { left: 17%; } .panneau::after { right: 17%; }
+.panneau h2 { font-size: clamp(2.3rem, 4.2vw, 3.5rem); margin: .85rem 0 .8rem; }
+.panneau p + p { margin-top: .7rem; }
+.heure { display: inline-block; padding: .3rem .7rem .2rem; border-radius: 7px; background: var(--rouge); box-shadow: inset 0 0 0 2px var(--creme); font: 800 1.15rem/1.1 var(--texte); font-variant-numeric: tabular-nums; }
+.note { font-size: .93rem; color: #cfdcf5; }
+
+.jauge { margin-top: 1.4rem; }
+.jauge label { display: flex; justify-content: space-between; font-weight: 700; }
+input[type=range] { width: 100%; height: 34px; accent-color: var(--ambre); cursor: grab; }
+
+/* ---------- La fenetre qui met en pause ---------- */
+#fenetre { position: fixed; z-index: 5; left: 50%; bottom: 4vh; width: min(92vw, 660px); border-radius: 14px; overflow: hidden; background: #14161d; box-shadow: 0 30px 90px rgb(0 0 0 / .7), 0 0 0 1px rgb(255 255 255 / .12); translate: -50% 0; animation: monte .6s var(--out); }
+#fenetre[hidden] { display: none; }
+@keyframes monte { from { translate: -50% 60px; opacity: 0; } }
+#fenetre div { display: flex; justify-content: space-between; align-items: center; padding: .3rem .4rem .3rem 1rem; background: #22252f; font-size: .95rem; }
+#fenetre button { width: 44px; height: 40px; border: 0; border-radius: 8px; background: none; color: inherit; font: 400 1.5rem/1 var(--texte); cursor: pointer; }
+#fenetre button:hover { background: var(--rouge); }
+#fenetre svg { display: block; width: 100%; height: clamp(150px, 26vh, 260px); }
+.compteur { display: flex; align-items: baseline; gap: .6rem; margin-top: 1.2rem; }
+.compteur b { font: 900 3.6rem/1 var(--titre); color: var(--ambre); font-variant-numeric: tabular-nums; min-width: 1.6em; }
+
+/* ---------- Qualite : la barre est la part de carte graphique ---------- */
+.niveaux { list-style: none; padding: 0; margin-top: 1rem; display: grid; gap: .6rem; }
+.niveaux div { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; }
+.niveaux small { display: block; font-size: .92rem; color: #cfdcf5; line-height: 1.35; }
+.niveaux i { display: block; height: 10px; margin: .25rem 0 .35rem; border-radius: 5px; background: rgb(4 18 52 / .7); overflow: hidden; }
+.niveaux i::before { content: ""; display: block; height: 100%; width: calc(var(--v) * 2%); min-width: 5px; border-radius: 5px; background: var(--ambre); transform-origin: 0; transition: transform 1.2s var(--out); }
+.js .niveaux:not(.vu) i::before { transform: scaleX(0); }
+
+/* ---------- Telechargement ---------- */
+.fin { padding: 0 clamp(1rem, 4vw, 3rem) 0; min-height: 130vh; display: grid; align-content: end; background: linear-gradient(transparent 45%, rgb(8 16 38 / .8) 78%, var(--nuit)); }
+.fin h2 { font-size: clamp(3rem, 8vw, 7rem); text-align: center; text-shadow: 0 4px 40px rgb(8 16 38 / .7); }
+.portique { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 3vw, 2.5rem); max-width: 1040px; width: 100%; margin: 3rem auto 0; padding-top: 2rem; }
+/* La poutre du portique */
+.portique::before { content: ""; position: absolute; z-index: 0; top: 0; left: -2vw; right: -2vw; height: 30px; border: solid #8d95a5; border-width: 5px 0; background: repeating-linear-gradient(60deg, transparent 0 16px, #7a8292 16px 20px), repeating-linear-gradient(-60deg, transparent 0 16px, #7a8292 16px 20px); }
+.portique .panneau { position: relative; top: 0; margin: 0; width: auto; display: flex; flex-direction: column; }
+.portique .panneau::before, .portique .panneau::after { top: -2rem; height: 2.1rem; }
+.portique h3 { display: flex; align-items: center; gap: .7rem; font: 900 2.7rem/1 var(--titre); text-transform: uppercase; }
+.portique h3 svg { width: 36px; height: 36px; }
+.portique h3 em { font: 800 .95rem/1 var(--texte); text-transform: none; padding: .35rem .55rem .25rem; border-radius: 6px; background: var(--ambre); color: #241404; }
+.portique p { margin-top: .7rem; }
+.portique .row { margin-top: auto; padding-top: 1.4rem; }
+.portique .btn { flex: 1; }
+.prive { max-width: 40rem; margin: 3.5rem auto; text-align: center; text-wrap: pretty; }
+footer { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2rem; padding: 2rem 1rem 2.4rem; background: var(--nuit); font-size: .95rem; color: var(--creme2); text-align: center; }
+footer a { padding: .4rem 0; }
+footer p { flex-basis: 100%; font-size: .88rem; }
+
+/* ---------- Guide ---------- */
+.guide { background: linear-gradient(rgb(8 16 38 / .35), var(--nuit) 78vh), url(img/nuit.webp) center top / auto 80vh no-repeat var(--nuit); }
+.guide main { max-width: 47rem; margin: 0 auto; padding: 42vh 1.2rem 5rem; }
+.guide h1 { font-size: clamp(3.2rem, 10vw, 6.5rem); text-shadow: 0 4px 40px rgb(8 16 38 / .8); }
+.guide h2 { display: inline-block; margin: 3.4rem 0 1.2rem; padding: .75rem 1.5rem .6rem; border-radius: 12px; font-size: clamp(1.6rem, 4vw, 2.1rem); background: var(--bleu); box-shadow: inset 0 0 0 3px var(--bleu2), inset 0 0 0 5px var(--creme); scroll-margin-top: 90px; }
+.guide li { margin: .55rem 0; padding-left: .3rem; }
+.guide li::marker { color: var(--ambre); font-weight: 800; }
+.guide p + p { margin-top: .8rem; }
+.guide code { padding: .18em .45em; border-radius: 6px; background: var(--nuit2); font: 500 .9em ui-monospace, "Cascadia Mono", monospace; overflow-wrap: anywhere; }
+.guide details { border-top: 2px solid rgb(243 234 217 / .16); }
+.guide details:last-of-type { border-bottom: 2px solid rgb(243 234 217 / .16); }
+.guide summary { padding: 1rem 0; font-weight: 800; cursor: pointer; }
+.guide summary::marker { color: var(--ambre); }
+.guide details p { padding: 0 0 1.2rem 1.1rem; color: #dcd7cf; }
+
+@media (max-width: 819px) {
+  header { gap: 1.1rem; padding: .8rem 1rem; }
+  header .hide { display: none; }
+  .hero { padding-top: 14vh; min-height: 125vh; }
+  .hero .row { flex-direction: column; align-items: stretch; max-width: 22rem; margin-inline: auto; }
+  /* Le panneau monte sur la moitie basse, la ville reste visible au-dessus */
+  .route { min-height: 150vh; padding: 0 .8rem; align-items: flex-end; }
+  .panneau, .panneau.haut { position: relative; top: 0; margin: 75vh 0 35vh; padding: 1.6rem 1.5rem 1.7rem; }
+  .panneau::before, .panneau::after { height: 30vh; -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); }
+  .portique { grid-template-columns: 1fr; gap: 2.2rem; }
+  .portique .panneau { margin: 0; }
+  .portique .panneau::before, .portique .panneau::after { -webkit-mask: none; mask: none; height: 2.1rem; }
+  .portique .panneau + .panneau::before, .portique .panneau + .panneau::after { top: -2.3rem; height: 2.3rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; animation: none !important; } }
