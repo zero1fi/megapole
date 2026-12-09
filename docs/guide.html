@@ -5,29 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mégapole</title>
 <meta name="description" content="Installer, régler et retirer Mégapole sur Windows et Linux.">
-<meta name="theme-color" content="#081026">
+<meta name="theme-color" content="#0a1128">
 <meta property="og:image" content="https://zero1fi.github.io/megapole/img/partage.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800;900&family=Overpass:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;900&family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="guide" data-page="guide">
+<a class="saut" href="#contenu" data-t="skip"></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+</svg>
 <header>
-  <a class="logo" href="./"><img src="favicon.svg" alt="" width="40" height="40"><span>Mégapole</span></a>
-  <a class="hide" href="https://github.com/zero1fi/megapole">GitHub</a>
-  <a class="btn s" href="./#telecharger" data-t="navGet"></a>
+  <a class="logo" href="./"><img src="favicon.svg" alt="" width="36" height="36"><span>Mégapole</span></a>
+  <a class="lien" href="https://github.com/zero1fi/megapole">GitHub</a>
+  <a class="btn s" href="./#telecharger"><span data-t="navGet"></span></a>
 </header>
-<main>
-  <h1 data-t="navGuide"></h1>
-  <h2 data-t="gWin"></h2><ol data-l="gWinL"></ol>
-  <h2 data-t="gLin"></h2><ul data-l="gLinL"></ul>
-  <h2 data-t="gUse"></h2><ul data-l="gUseL"></ul>
-  <h2 data-t="gFaq"></h2><div data-d="gFaqL"></div>
+<main id="haut" tabindex="-1">
+  <section class="nuit guide-haut">
+    <div class="grille">
+      <div class="hero-texte">
+        <p class="etiquette entree" style="--i:0">Mégapole</p>
+        <h1 data-t="navGuide" data-split></h1>
+      </div>
+      <div class="ecran entree" style="--i:2">
+        <div class="vue"><img src="img/nuit.webp" width="1920" height="1080" fetchpriority="high" data-a="altPause" alt=""></div>
+      </div>
+    </div>
+  </section>
+  <section class="papier" id="contenu" tabindex="-1">
+    <div class="grille">
+      <aside>
+        <a href="#windows" data-t="gWin"></a>
+        <a href="#linux" data-t="gLin"></a>
+        <a href="#usage" data-t="gUse"></a>
+        <a href="#faq" data-t="gFaq"></a>
+      </aside>
+      <article>
+        <h2 id="windows" data-t="gWin" data-r></h2><ol data-l="gWinL" data-r></ol>
+        <h2 id="linux" data-t="gLin" data-r></h2><ul data-l="gLinL" data-r></ul>
+        <h2 id="usage" data-t="gUse" data-r></h2><ul data-l="gUseL" data-r></ul>
+        <h2 id="faq" data-t="gFaq" data-r></h2><div data-d="gFaqL" data-r></div>
+      </article>
+    </div>
+  </section>
 </main>
-<footer><a href="./" data-t="home"></a><a href="https://github.com/zero1fi/megapole">GitHub</a><p data-h="credits"></p></footer>
+<footer>
+  <div class="grille">
+    <a class="logo" href="./"><img src="favicon.svg" alt="" width="36" height="36"><span>Mégapole</span></a>
+    <nav><a href="./" data-t="home"></a><a href="https://github.com/zero1fi/megapole">GitHub</a><a href="https://zero1fi.github.io/">zero1fi</a></nav>
+    <a class="haut" href="#haut"><span data-t="top"></span><svg><use href="#fl"/></svg></a>
+    <p data-h="credits"></p>
+  </div>
+</footer>
 <script src="texte.js"></script>
+<script src="defile.js" defer></script>
 </body>
 </html>

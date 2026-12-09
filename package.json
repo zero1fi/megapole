@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "web": "esbuild web/main.js --bundle --minify --format=iife --outfile=ui/app.js",
-    "site": "esbuild web/site.js --bundle --minify --format=iife --outfile=docs/ville.js",
+    "site": "esbuild web/ville.js web/defile.js --bundle --minify --format=iife --outdir=docs",
     "build": "npm run web && tauri build"
   },
   "dependencies": {
     "country-flag-icons": "^1.6.20",
+    "lenis": "^1.3.30",
     "three": "^0.187.0"
   },
   "devDependencies": {
