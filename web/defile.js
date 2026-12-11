@@ -1,13 +1,13 @@
 // Defilement du site : inertie avec Lenis, ancres douces, et parallaxe des visuels.
 import Lenis from "lenis";
 
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Les animations jouent toujours, meme si le systeme demande de les reduire
 const header = () => document.querySelector("header").offsetHeight;
 let lenis = null;
 
-if (!still) {
+{
   // La molette glisse, le doigt reste natif sur telephone
-  lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95 });
+  lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, respectReducedMotion: false });
   window.lenis = lenis;
   const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
@@ -29,7 +29,7 @@ document.addEventListener("click", (e) => {
 // Parallaxe : chaque image glisse un peu moins vite que sa section. Lecture d'abord, ecriture ensuite.
 const items = [...document.querySelectorAll("[data-px]")];
 const near = new Set();
-if (!still && items.length) {
+if (items.length) {
   const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? near.add(e.target) : near.delete(e.target))), { rootMargin: "20% 0px" });
   items.forEach((el) => io.observe(el.parentElement));
   let queued = false;

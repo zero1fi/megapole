@@ -5,229 +5,151 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mégapole</title>
 <meta name="description" content="Mégapole, le fond d'écran 3D où chaque appli ouverte est une tour. Gratuit, pour Windows et Linux.">
-<meta name="theme-color" content="#0a1128">
+<meta name="theme-color" content="#070c1c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mégapole : ton PC est une ville">
 <meta property="og:description" content="Un fond d'écran 3D vivant, gratuit, pour Windows et Linux.">
 <meta property="og:url" content="https://zero1fi.github.io/megapole/">
 <meta property="og:image" content="https://zero1fi.github.io/megapole/img/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="img/icone.png">
-<link rel="preload" as="image" href="img/accueil-1600.webp" imagesrcset="img/accueil-800.webp 800w, img/accueil-1600.webp 1600w" imagesizes="(min-width: 900px) 56vw, 100vw">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;900&family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@500;700&display=swap">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone.png?v=2">
+<link rel="preload" as="image" href="img/ultra-1600.webp" imagesrcset="img/ultra-800.webp 800w, img/ultra-1600.webp 1600w" imagesizes="100vw">
+<link rel="preload" as="font" type="font/woff2" href="fonts/overpass-latin-900-normal.woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="ciel" aria-hidden="true"><i class="soir"></i><i class="aube"></i><canvas></canvas></div>
 <a class="saut" href="#tours" data-t="skip"></a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M2 4.6 10.6 3.4v8.1H2zM11.8 3.2 22 1.8v9.7H11.8zM2 12.6h8.6v8.1L2 19.5zM11.8 12.6H22v9.7l-10.2-1.4z"/></symbol>
-  <symbol id="lin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3 4h18v16H3zM7 9l3.5 3L7 15M13 15.5h4"/></symbol>
-  <symbol id="tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3M7.5 7 12 2.8 16.5 7M5 12v8.5h14V12"/></symbol>
-  <symbol id="fl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="fl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="bas" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" d="M12 3v16M6 13l6 6 6-6"/></symbol>
+  <symbol id="env" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3M7.5 7 12 2.8 16.5 7M5 12v8.5h14V12"/></symbol>
 </svg>
 
 <header>
-  <a class="logo" href="#haut"><img src="favicon.svg" alt="" width="36" height="36"><span>Mégapole</span></a>
-  <nav aria-label="Sections">
-    <a href="#tours" data-t="navTours"></a>
-    <a href="#pont" data-t="navPont"></a>
-    <a href="#marche" data-t="navMarche"></a>
-    <a href="#qualite" data-t="navQual"></a>
+  <a class="logo" href="#haut"><img src="favicon.svg?v=2" alt="" width="34" height="34"><span>Mégapole</span></a>
+  <nav>
+    <span class="heure" data-heure></span>
+    <a href="guide.html" data-t="navGuide"></a>
+    <a href="https://github.com/zero1fi/megapole">GitHub</a>
+    <a class="mini" href="#telecharger" data-t="navGet"></a>
   </nav>
-  <a class="lien" href="guide.html" data-t="navGuide"></a>
-  <a class="btn s" href="#telecharger"><span data-t="navGet"></span></a>
 </header>
 
 <main id="haut" tabindex="-1">
-  <!-- Ouverture : le fond d'ecran en marche, dans un ecran -->
-  <section class="hero nuit">
-    <div class="grille">
-      <div class="hero-texte">
-        <p class="etiquette entree" style="--i:0" data-t="kicker"></p>
-        <h1 data-t="h1" data-split></h1>
-        <p class="lead entree" style="--i:4" data-t="intro"></p>
-        <div class="row entree" style="--i:5">
-          <button class="btn" id="partage" hidden><svg><use href="#tel"/></svg><span data-t="share"></span></button>
-          <a class="btn pc" data-os="win" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-windows.exe"><svg><use href="#win"/></svg><span data-t="getWin"></span></a>
-          <a class="btn b pc" data-os="lin" href="#telecharger"><svg><use href="#lin"/></svg><span data-t="getLin"></span></a>
-          <a class="btn b mobile" href="#tours" hidden><span data-t="visit"></span><svg><use href="#fl"/></svg></a>
-        </div>
-      </div>
-      <div class="ecran entree" style="--i:3">
-        <div class="vue" data-live data-hour="16.6" data-eye="0,20,96" data-look="2,18,-10">
-          <img src="img/accueil-1600.webp" srcset="img/accueil-800.webp 800w, img/accueil-1600.webp 1600w" sizes="(min-width: 900px) 56vw, 100vw" width="1600" height="1000" fetchpriority="high" data-a="altHero" alt="">
-        </div>
-        <span class="pied" aria-hidden="true"></span>
+  <section class="hero">
+    <div class="hero-img" aria-hidden="true">
+      <img decoding="async" src="img/ultra-1600.webp" srcset="img/ultra-800.webp 800w, img/ultra-1600.webp 1600w" sizes="100vw" width="1600" height="1000" fetchpriority="high" alt="">
+    </div>
+    <div class="cadre hero-grille">
+      <nav class="portique" data-a="signL">
+        <p class="tete" data-t="signH"></p>
+        <a href="#tours"><small data-t="s1"></small><b data-t="s1b"></b><svg><use href="#fl"/></svg></a>
+        <a href="#pont"><small data-t="s2"></small><b data-t="s2b"></b><svg><use href="#fl"/></svg></a>
+        <a href="#roue"><small data-t="s3"></small><b data-t="s3b"></b><svg><use href="#fl"/></svg></a>
+        <a href="#jeu"><small data-t="s4"></small><b data-t="s4b"></b><svg><use href="#fl"/></svg></a>
+      </nav>
+      <h1 class="marque" aria-label="Mégapole"><span aria-hidden="true" data-lettres>Mégapole</span></h1>
+      <div class="actions">
+        <a class="panneau pc" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-windows.exe" data-os="win">
+          <span><b data-t="getWin"></b><small data-t="winMeta"></small></span><svg><use href="#bas"/></svg>
+        </a>
+        <button class="panneau partage" type="button" hidden><span><b data-t="share"></b><small data-t="mobileP"></small></span><svg><use href="#env"/></svg></button>
+        <a class="lien pc" href="#telecharger" data-os="lin" data-t="getLin"></a>
       </div>
     </div>
-    <ul class="faits" data-l="facts"></ul>
   </section>
 
-  <!-- Le batiment -->
-  <section class="papier bloc" id="tours" tabindex="-1">
-    <div class="grille">
-      <figure class="fig large" data-r>
-        <div class="vue" data-live data-hour="17.2" data-eye="-10,17,60" data-look="2,16,-12">
-          <img src="img/tours-1600.webp" srcset="img/tours-800.webp 800w, img/tours-1600.webp 1600w" sizes="(min-width: 900px) 58vw, 100vw" width="1600" height="1066" loading="lazy" decoding="async" data-a="altTours" alt="">
-        </div>
-        <figcaption><span data-t="fig1"></span><span class="h">17 h 12</span></figcaption>
-      </figure>
+  <section class="bloc" id="tours">
+    <div class="cadre duo">
+      <figure class="fig" data-r><img decoding="async" src="img/tours-1600.webp" srcset="img/tours-800.webp 800w, img/tours-1600.webp 1600w" sizes="(min-width: 900px) 58vw, 100vw" width="1600" height="1066" loading="lazy" data-a="altTours" alt=""></figure>
       <div class="texte">
-        <p class="num" data-r>01</p>
         <h2 data-t="towersH" data-split></h2>
-        <p data-r data-t="towersP"></p>
-        <div class="compte" data-r><b id="appli">9</b><span data-t="towersN"></span></div>
-        <div class="row" data-r><button class="btn" id="ouvrir"><span data-t="open"></span></button><button class="btn b" id="fermer"><span data-t="close"></span></button></div>
+        <p data-t="towersP" data-mots></p>
       </div>
     </div>
   </section>
 
-  <!-- La voiture : image pleine largeur, limitee a sa section -->
-  <section class="pont nuit" id="pont" tabindex="-1">
-    <div class="fond" aria-hidden="true"><img src="img/camions-2200.webp" srcset="img/camions-800.webp 800w, img/camions-2200.webp 2200w" sizes="100vw" width="2200" height="1000" loading="lazy" decoding="async" data-px="0.14" alt=""></div>
-    <div class="grille">
-      <div class="panneau" data-r>
-        <p class="num">02</p>
-        <h2 data-t="roadH" data-split></h2>
-        <p data-t="roadP"></p>
-        <p class="note" data-t="roadN"></p>
-      </div>
+  <section class="large" id="pont">
+    <figure class="fig plein" data-r><img decoding="async" data-px=".08" src="img/camions-2200.webp" srcset="img/camions-800.webp 800w, img/camions-2200.webp 2200w" sizes="100vw" width="2200" height="1000" loading="lazy" data-a="altRoad" alt=""></figure>
+    <div class="cadre texte sur">
+      <h2 data-t="roadH" data-split></h2>
+      <p data-t="roadP" data-mots></p>
     </div>
-    <p class="legende" data-r><span data-t="fig2"></span><span class="h">16 h 54</span></p>
   </section>
 
-  <!-- Le processeur -->
-  <section class="papier bloc inverse" id="roue" tabindex="-1">
-    <div class="grille">
+  <section class="bloc" id="roue">
+    <div class="cadre duo inv">
       <div class="texte">
-        <p class="num" data-r>03</p>
         <h2 data-t="wheelH" data-split></h2>
-        <p data-r data-t="wheelP"></p>
-        <div class="jauge" data-r>
-          <label for="cpu"><span data-t="wheelL"></span><output id="cpuv">25 %</output></label>
-          <input type="range" id="cpu" min="0" max="100" value="25">
-          <div class="graduations" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
-        </div>
+        <p data-t="wheelP" data-mots></p>
       </div>
-      <figure class="fig large" data-r>
-        <div class="vue" data-live data-hour="21.5" data-eye="24,9,50" data-look="33,9,14">
-          <img src="img/roue-1600.webp" srcset="img/roue-800.webp 800w, img/roue-1600.webp 1600w" sizes="(min-width: 900px) 58vw, 100vw" width="1600" height="1066" loading="lazy" decoding="async" data-a="altWheel" alt="">
-        </div>
-        <figcaption><span data-t="fig3"></span><span class="h">21 h 30</span></figcaption>
-      </figure>
+      <figure class="fig" data-r><img decoding="async" src="img/roue-1600.webp" srcset="img/roue-800.webp 800w, img/roue-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="1066" loading="lazy" data-a="altWheel" alt=""></figure>
     </div>
   </section>
 
-  <!-- Comment ca marche : un plan, pas des cartes -->
-  <section class="papier plan" id="marche" tabindex="-1">
-    <div class="grille">
-      <div class="plan-titre">
-        <p class="num" data-r>04</p>
-        <h2 data-t="howH" data-split></h2>
-        <p data-r data-t="howP"></p>
-        <figure class="carte" data-r>
-          <img src="img/plan-1600.webp" srcset="img/plan-800.webp 800w, img/plan-1600.webp 1600w" sizes="(min-width: 900px) 36vw, 100vw" width="1600" height="1000" loading="lazy" decoding="async" data-px="0.06" data-a="altPlan" alt="">
-        </figure>
-      </div>
-      <div class="table" role="table" data-a="howH">
-        <div class="ligne tete" role="row"><span role="columnheader" data-t="colA"></span><span role="columnheader" data-t="colB"></span></div>
-        <div data-rows="howRows"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- La pause -->
-  <section class="nuit jeu" id="jeu" tabindex="-1">
-    <div class="grille">
-      <div class="jeu-texte">
-        <p class="num" data-r>05</p>
+  <section class="bloc" id="jeu">
+    <div class="cadre">
+      <div class="texte etroit">
         <h2 data-t="pauseH" data-split></h2>
-        <p data-r data-t="pauseP"></p>
+        <p data-t="pauseP" data-mots></p>
       </div>
-      <div class="jeu-mesure" data-r>
-        <div class="compteur"><b id="fps">0</b><span data-t="fps"></span></div>
-        <button class="btn" id="pause" aria-pressed="false"><span data-t="pauseOn"></span></button>
-      </div>
-      <figure class="fig ecran-large" data-r>
-        <div class="vue" data-live data-hour="23" data-eye="8,22,84" data-look="2,15,-10">
-          <img src="img/pause-1600.webp" srcset="img/pause-800.webp 800w, img/pause-1600.webp 1600w" sizes="(min-width: 900px) 84vw, 100vw" width="1600" height="1000" loading="lazy" decoding="async" data-a="altPause" alt="">
-          <div id="fenetre" hidden>
-            <div><span data-t="game"></span><button data-label="closeWin">×</button></div>
-            <svg viewBox="0 0 660 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <path fill="#2b2148" d="M0 0h660v220H0z"/><path fill="#43306b" d="M0 150 90 80l70 60 110-100 120 110 80-60 190 90v80H0z"/>
-              <path fill="#5fae5a" d="M0 176h260v44H0zM330 176h330v44H330z"/><path fill="#7fd077" d="M0 176h260v9H0zM330 176h330v9H330z"/>
-              <path fill="#f2c230" d="M280 96h20v20h-20zM308 84h20v20h-20zM336 96h20v20h-20z"/><path fill="#e8453c" d="M196 118h34v14h-34zM190 132h46v24h-46zM196 156h12v20h-12zM220 156h12v20h-12z"/><path fill="#fff" d="M214 136h8v8h-8z"/>
-            </svg>
-          </div>
+      <div class="demo" data-r>
+        <img decoding="async" src="img/pause-1600.webp" srcset="img/pause-800.webp 800w, img/pause-1600.webp 1600w" sizes="(min-width: 1240px) 1180px, 100vw" width="1600" height="1000" loading="lazy" data-a="altPause" alt="">
+        <div class="fenetre" aria-hidden="true">
+          <div class="barre"><span data-t="game"></span><i></i></div>
+          <div class="partie"></div>
         </div>
-        <figcaption><span data-t="fig4"></span><span class="h">23 h 00</span></figcaption>
-      </figure>
+        <p class="compteur" aria-live="polite"><b data-gpu>11,4 %</b><span data-t="gpuL"></span></p>
+      </div>
+      <button class="bascule" type="button" aria-pressed="true"><span data-t="pauseOff"></span></button>
     </div>
   </section>
 
-  <!-- La qualite : comparaison avant / apres -->
-  <section class="papier bloc" id="qualite" tabindex="-1">
-    <div class="grille">
-      <figure class="fig large comparer" data-r style="--x:50%">
-        <div class="vue">
-          <img src="img/ultra-1600.webp" srcset="img/ultra-800.webp 800w, img/ultra-1600.webp 1600w" sizes="(min-width: 900px) 58vw, 100vw" width="1600" height="1000" loading="lazy" decoding="async" data-a="altUltra" alt="">
-          <img class="eco" src="img/eco-1600.webp" srcset="img/eco-800.webp 800w, img/eco-1600.webp 1600w" sizes="(min-width: 900px) 58vw, 100vw" width="1600" height="1000" loading="lazy" decoding="async" data-a="altEco" alt="">
-          <span class="poignee" aria-hidden="true"></span>
-          <span class="tag g" data-t="q1"></span><span class="tag d" data-t="q4"></span>
-          <input type="range" min="0" max="100" value="50" data-label="compare">
-        </div>
-        <figcaption><span data-t="fig5"></span><span class="h">22 h 00</span></figcaption>
-      </figure>
+  <section class="bloc" id="qualite">
+    <div class="cadre duo">
       <div class="texte">
-        <p class="num" data-r>06</p>
         <h2 data-t="qualH" data-split></h2>
-        <p data-r data-t="qualP"></p>
-        <ul class="niveaux" data-r>
-          <li><span data-t="q1"></span><i style="--v:1.8"></i><span data-n="1.8"></span><small data-t="q1d"></small></li>
-          <li><span data-t="q2"></span><i style="--v:8"></i><span data-n="8"></span><small data-t="q2d"></small></li>
-          <li><span data-t="q3"></span><i style="--v:11.4"></i><span data-n="11.4"></span><small data-t="q3d"></small></li>
-          <li><span data-t="q4"></span><i style="--v:42.7"></i><span data-n="42.7"></span><small data-t="q4d"></small></li>
-        </ul>
-        <p class="note" data-r data-t="qualN"></p>
+        <p data-t="qualP" data-mots></p>
+        <p class="note" data-t="qualN" data-r></p>
+      </div>
+      <div class="borne" role="table" data-a="qualT" data-r>
+        <div class="ligne" role="row"><b role="cell" data-t="q1"></b><small role="cell" data-t="q1d"></small><i style="--v:1.8"></i><em role="cell" data-n="1.8"></em></div>
+        <div class="ligne" role="row"><b role="cell" data-t="q2"></b><small role="cell" data-t="q2d"></small><i style="--v:8"></i><em role="cell" data-n="8"></em></div>
+        <div class="ligne" role="row"><b role="cell" data-t="q3"></b><small role="cell" data-t="q3d"></small><i style="--v:11.4"></i><em role="cell" data-n="11.4"></em></div>
+        <div class="ligne" role="row"><b role="cell" data-t="q4"></b><small role="cell" data-t="q4d"></small><i style="--v:42.7"></i><em role="cell" data-n="42.7"></em></div>
+        <div class="ligne zero" role="row"><b role="cell" data-t="q0"></b><small role="cell" data-t="q0d"></small><i style="--v:0"></i><em role="cell" data-n="0"></em></div>
       </div>
     </div>
   </section>
 
-  <!-- Telecharger : le portique d'autoroute, au lever du jour -->
-  <section class="nuit fin" id="telecharger" tabindex="-1">
-    <div class="fond" aria-hidden="true"><img src="img/aube-2200.webp" srcset="img/aube-800.webp 800w, img/aube-2200.webp 2200w" sizes="100vw" width="2200" height="1000" loading="lazy" decoding="async" data-px="0.1" alt=""></div>
-    <div class="grille">
+  <section class="fin" id="telecharger">
+    <div class="fin-img" aria-hidden="true"><img decoding="async" data-px=".06" src="img/aube-2200.webp" srcset="img/aube-800.webp 800w, img/aube-2200.webp 2200w" sizes="100vw" width="2200" height="1000" loading="lazy" alt=""></div>
+    <div class="cadre">
       <h2 data-t="getH" data-split></h2>
-      <div class="portique">
-        <div class="panneau" data-r>
-          <h3><svg><use href="#win"/></svg>Windows</h3>
-          <p data-t="winP"></p>
-          <div class="row"><a class="btn" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-windows.exe"><span data-t="get"></span><svg><use href="#fl"/></svg></a></div>
-        </div>
-        <div class="panneau" data-r style="--d:120ms">
-          <h3><svg><use href="#lin"/></svg>Linux <em data-t="beta"></em></h3>
-          <p data-t="linP"></p>
-          <div class="row"><a class="btn" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-linux.AppImage"><span>AppImage</span></a><a class="btn b" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-linux.deb"><span>.deb</span></a></div>
-        </div>
+      <div class="actions" data-r>
+        <a class="panneau pc" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-windows.exe" data-os="win">
+          <span><b data-t="getWin"></b><small data-t="winMeta"></small></span><svg><use href="#bas"/></svg>
+        </a>
+        <a class="panneau second pc" href="https://github.com/zero1fi/megapole/releases/latest" data-os="lin">
+          <span><b data-t="getLin2"></b><small data-t="linMeta"></small></span><svg><use href="#fl"/></svg>
+        </a>
+        <button class="panneau partage" type="button" hidden><span><b data-t="share"></b><small data-t="mobileP"></small></span><svg><use href="#env"/></svg></button>
       </div>
-      <p class="prive" data-r data-t="private"></p>
+      <div class="infos" data-r>
+        <p data-t="private"></p>
+        <p class="pc" data-t="winP"></p>
+        <p class="pc" data-t="linP"></p>
+        <p><a href="guide.html" data-t="guideLink"></a></p>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="grille">
-    <a class="logo" href="#haut"><img src="favicon.svg" alt="" width="36" height="36"><span>Mégapole</span></a>
-    <nav><a href="guide.html" data-t="navGuide"></a><a href="https://github.com/zero1fi/megapole">GitHub</a><a href="https://zero1fi.github.io/">zero1fi</a></nav>
-    <a class="haut" href="#haut"><span data-t="top"></span><svg><use href="#fl"/></svg></a>
-    <p data-h="credits"></p>
-  </div>
-</footer>
+<footer data-pied></footer>
 <script src="texte.js"></script>
+<script src="ciel.js" defer></script>
 <script src="defile.js" defer></script>
-<script src="ville.js" defer></script>
 </body>
 </html>

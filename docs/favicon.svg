@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23408f"/><stop offset=".62" stop-color="#0d1a42"/><stop offset="1" stop-color="#081026"/></linearGradient>
-    <linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0603f"/><stop offset="1" stop-color="#b03a2a"/></linearGradient>
-    <clipPath id="c"><rect width="512" height="512" rx="116"/></clipPath>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1130"/><stop offset=".7" stop-color="#1a2a66"/><stop offset="1" stop-color="#7a3c66"/></linearGradient>
+    <linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc77e"/><stop offset="1" stop-color="#ff9a3e"/></linearGradient>
+    <pattern id="f" width="40" height="46" patternUnits="userSpaceOnUse"><rect x="10" y="12" width="20" height="22" rx="3" fill="#0a1130" opacity=".5"/></pattern>
+    <clipPath id="k"><rect width="512" height="512" rx="116"/></clipPath>
   </defs>
-  <g clip-path="url(#c)">
-    <rect width="512" height="512" fill="url(#n)"/>
-    <g stroke="#ffb45e" stroke-width="9" stroke-linecap="round"><path d="M194 262V372M236 296V372M276 296V372M318 262V372"/></g>
-    <path d="M-20 300Q80 290 132 112Q190 284 256 284Q322 284 380 112Q432 290 532 300" fill="none" stroke="#f3ead9" stroke-width="26" stroke-linejoin="round"/>
-    <path d="M104 96h56v324h-56zM352 96h56v324h-56z" fill="url(#r)"/>
-    <path d="M0 372h512v34H0z" fill="#f3ead9"/>
-    <path d="M104 424h56l-10 60h-36zM352 424h56l-10 60h-36z" fill="#b03a2a" opacity=".45"/>
-    <g fill="#ffb45e"><circle cx="132" cy="84" r="17"/><circle cx="380" cy="84" r="17"/></g>
+  <g clip-path="url(#k)">
+    <rect width="512" height="512" fill="url(#c)"/>
+    <!-- Trois tours, la plus haute au milieu : une appli qui prend beaucoup de memoire -->
+    <path d="M76 512V260h112v252zM200 512V108h112v404zM324 512V196h112v316z" fill="url(#t)"/>
+    <path d="M76 512V260h112v252zM200 512V108h112v404zM324 512V196h112v316z" fill="url(#f)"/>
+    <rect x="250" y="58" width="12" height="50" fill="#ffc77e"/>
+    <circle cx="256" cy="52" r="18" fill="#ff4a32"/>
   </g>
 </svg>
