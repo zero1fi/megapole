@@ -36,7 +36,8 @@ SOFTWARE.`;
     ["IP to Country Lite", "https://db-ip.com", "DB-IP", "CC BY 4.0", fr ? "le pays des serveurs" : "server countries"],
     ["country-flag-icons", "https://gitlab.com/catamphetamine/country-flag-icons", "catamphetamine", "MIT", fr ? "les drapeaux des camions" : "truck flags"],
     ["Lenis", "https://github.com/darkroomengineering/lenis", "darkroom.engineering", "MIT", fr ? "le défilement doux du site" : "smooth scrolling on the site"],
-    ["Overpass", "https://github.com/RedHatOfficial/Overpass", "The Overpass Project Authors", "OFL-1.1", fr ? "la police du site" : "the site's typeface"],
+    ["Big Shoulders", "https://github.com/xotypeco/big_shoulders", "The Big Shoulders Project Authors", "OFL-1.1", fr ? "la police des titres du site" : "the site's headings"],
+    ["Overpass", "https://github.com/RedHatOfficial/Overpass", "The Overpass Project Authors", "OFL-1.1", fr ? "la police des textes du site" : "the site's body text"],
   ];
   const list = parts.map(([n, u, a, l, w]) => `<li><a href="${u}">${n}</a>, ${a}. ${l}. <span>${w}</span></li>`).join("");
 

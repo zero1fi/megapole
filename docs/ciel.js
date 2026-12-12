@@ -1,4 +1,4 @@
-// Le fond du site : un ciel fixe qui passe du soir a la nuit puis a l'aube en descendant la page,
+// Le fond du site : un ciel fixe qui passe de la nuit a l'aube en descendant la page,
 // des etoiles, deux projecteurs, et une ligne de tours dont les fenetres s'allument et s'eteignent.
 // Optimise pour le scroll : les tours sont dessinees une fois dans des calques a part, et les variables
 // de scroll sont posees sur le ciel et le haut de page seulement (pas sur toute la page).
@@ -49,8 +49,8 @@
     const n = Math.round((W * H) / 9000);
     stars = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H * 0.7, r: Math.random() * 1.2 + 0.3, t: Math.random() * 6.28, v: 0.6 + Math.random() * 1.6 }));
     const k = Math.min(1, W / 1400);
-    far = layer(H * 0.2, 26 * k + 14, 60 * k + 20, 0.1, "#0b1430", 0.3);
-    near = layer(H * 0.12, 34 * k + 18, 90 * k + 26, 0.18, "#04070f", 0.55);
+    far = layer(H * 0.2, 26 * k + 14, 60 * k + 20, 0.1, "#16245f", 0.3);
+    near = layer(H * 0.12, 34 * k + 18, 90 * k + 26, 0.18, "#0a1238", 0.55);
     measure();
   };
 

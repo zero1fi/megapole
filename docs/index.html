@@ -5,32 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mégapole</title>
 <meta name="description" content="Mégapole, le fond d'écran 3D où chaque appli ouverte est une tour. Gratuit, pour Windows et Linux.">
-<meta name="theme-color" content="#070c1c">
+<meta name="theme-color" content="#0b1747">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mégapole : ton PC est une ville">
+<meta property="og:title" content="Mégapole, le fond d'écran où tes applis sont des tours">
 <meta property="og:description" content="Un fond d'écran 3D vivant, gratuit, pour Windows et Linux.">
 <meta property="og:url" content="https://zero1fi.github.io/megapole/">
 <meta property="og:image" content="https://zero1fi.github.io/megapole/img/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icone.png?v=2">
-<link rel="preload" as="image" href="img/ultra-1600.webp" imagesrcset="img/ultra-800.webp 800w, img/ultra-1600.webp 1600w" imagesizes="100vw">
-<link rel="preload" as="font" type="font/woff2" href="fonts/overpass-latin-900-normal.woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="ville/p/fond.webp" media="(max-width: 700px)">
+<link rel="preload" as="image" href="ville/g/fond.webp" media="(min-width: 701px)">
+<link rel="preload" as="font" type="font/woff2" href="fonts/big-shoulders.woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<div class="ciel" aria-hidden="true"><i class="soir"></i><i class="aube"></i><canvas></canvas></div>
-<a class="saut" href="#tours" data-t="skip"></a>
+<div class="ciel" aria-hidden="true"><i class="aube"></i><canvas></canvas></div>
+<a class="saut" href="#ville" data-t="skip"></a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="fl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></symbol>
-  <symbol id="bas" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" d="M12 3v16M6 13l6 6 6-6"/></symbol>
+  <symbol id="fl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="bas" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></symbol>
   <symbol id="env" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3M7.5 7 12 2.8 16.5 7M5 12v8.5h14V12"/></symbol>
 </svg>
 
 <header>
-  <a class="logo" href="#haut"><img src="favicon.svg?v=2" alt="" width="34" height="34"><span>Mégapole</span></a>
+  <a class="logo" href="#haut"><img src="favicon.svg?v=2" alt="" width="32" height="32"><span>Mégapole</span></a>
   <nav>
-    <span class="heure" data-heure></span>
     <a href="guide.html" data-t="navGuide"></a>
     <a href="https://github.com/zero1fi/megapole">GitHub</a>
     <a class="mini" href="#telecharger" data-t="navGet"></a>
@@ -38,118 +38,96 @@
 </header>
 
 <main id="haut" tabindex="-1">
-  <section class="hero">
-    <div class="hero-img" aria-hidden="true">
-      <img decoding="async" src="img/ultra-1600.webp" srcset="img/ultra-800.webp 800w, img/ultra-1600.webp 1600w" sizes="100vw" width="1600" height="1000" fetchpriority="high" alt="">
-    </div>
-    <div class="cadre hero-grille">
-      <nav class="portique" data-a="signL">
-        <p class="tete" data-t="signH"></p>
-        <a href="#tours"><small data-t="s1"></small><b data-t="s1b"></b><svg><use href="#fl"/></svg></a>
-        <a href="#pont"><small data-t="s2"></small><b data-t="s2b"></b><svg><use href="#fl"/></svg></a>
-        <a href="#roue"><small data-t="s3"></small><b data-t="s3b"></b><svg><use href="#fl"/></svg></a>
-        <a href="#jeu"><small data-t="s4"></small><b data-t="s4b"></b><svg><use href="#fl"/></svg></a>
-      </nav>
-      <h1 class="marque" aria-label="Mégapole"><span aria-hidden="true" data-lettres>Mégapole</span></h1>
+  <!-- La ville qu'on pilote : le nom est derriere les tours, la barre des taches les ouvre et les ferme -->
+  <section class="hero" data-ville>
+    <picture><source media="(max-width: 700px)" srcset="ville/p/fond.webp"><img class="fond" src="ville/g/fond.webp" alt="" decoding="async" fetchpriority="high"></picture>
+    <h1 class="marque" aria-label="Mégapole"><span aria-hidden="true"><b>MÉGA</b><b>POLE</b></span></h1>
+    <canvas class="ville" role="img" data-a="altVille"></canvas>
+    <p class="bulle" hidden></p>
+    <div class="quai cadre">
+      <p class="dit" data-t="dit"></p>
       <div class="actions">
-        <a class="panneau pc" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-windows.exe" data-os="win">
-          <span><b data-t="getWin"></b><small data-t="winMeta"></small></span><svg><use href="#bas"/></svg>
-        </a>
-        <button class="panneau partage" type="button" hidden><span><b data-t="share"></b><small data-t="mobileP"></small></span><svg><use href="#env"/></svg></button>
-        <a class="lien pc" href="#telecharger" data-os="lin" data-t="getLin"></a>
+        <a class="bouton pc" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-windows.exe" data-os="win"><span><b data-t="getWin"></b><small data-t="winMeta"></small></span><svg><use href="#bas"/></svg></a>
+        <a class="bouton pc" href="https://github.com/zero1fi/megapole/releases/latest" data-os="lin" hidden><span><b data-t="getLin"></b><small data-t="linMeta"></small></span><svg><use href="#bas"/></svg></a>
+        <button class="bouton partage" type="button" hidden><span><b data-t="share"></b><small data-t="mobileP"></small></span><svg><use href="#env"/></svg></button>
       </div>
     </div>
-  </section>
-
-  <section class="bloc" id="tours">
-    <div class="cadre duo">
-      <figure class="fig" data-r><img decoding="async" src="img/tours-1600.webp" srcset="img/tours-800.webp 800w, img/tours-1600.webp 1600w" sizes="(min-width: 900px) 58vw, 100vw" width="1600" height="1066" loading="lazy" data-a="altTours" alt=""></figure>
-      <div class="texte">
-        <h2 data-t="towersH" data-split></h2>
-        <p data-t="towersP" data-mots></p>
-      </div>
+    <div class="taches">
+      <p class="etat" aria-live="polite"><span data-t="hint"></span></p>
+      <div class="applis" role="group" data-a="apps"></div>
+      <p class="horloge" aria-hidden="true"><span data-heure></span><span data-date></span></p>
     </div>
   </section>
 
-  <section class="large" id="pont">
-    <figure class="fig plein" data-r><img decoding="async" data-px=".08" src="img/camions-2200.webp" srcset="img/camions-800.webp 800w, img/camions-2200.webp 2200w" sizes="100vw" width="2200" height="1000" loading="lazy" data-a="altRoad" alt=""></figure>
-    <div class="cadre texte sur">
-      <h2 data-t="roadH" data-split></h2>
-      <p data-t="roadP" data-mots></p>
+  <!-- Trois plans filmes dans la vraie appli, le texte passe devant -->
+  <section class="film" id="ville" tabindex="-1">
+    <div class="ecran">
+      <div class="plan on"><video muted loop playsinline preload="none" data-film="tours" data-a="altTours"></video></div>
+      <div class="plan"><video muted loop playsinline preload="none" data-film="pont" data-a="altRoad"></video></div>
+      <div class="plan"><video muted loop playsinline preload="none" data-film="roue" data-a="altWheel"></video></div>
+    </div>
+    <div class="pas">
+      <article><h2 data-t="towersH" data-split></h2><p data-t="towersP" data-mots></p></article>
+      <article><h2 data-t="roadH" data-split></h2><p data-t="roadP" data-mots></p></article>
+      <article><h2 data-t="wheelH" data-split></h2><p data-t="wheelP" data-mots></p>
+        <label class="regle"><span data-t="cpu"></span><output data-cpu></output><input type="range" min="5" max="100" value="40" data-cpu-in></label></article>
     </div>
   </section>
 
-  <section class="bloc" id="roue">
-    <div class="cadre duo inv">
-      <div class="texte">
-        <h2 data-t="wheelH" data-split></h2>
-        <p data-t="wheelP" data-mots></p>
-      </div>
-      <figure class="fig" data-r><img decoding="async" src="img/roue-1600.webp" srcset="img/roue-800.webp 800w, img/roue-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="1066" loading="lazy" data-a="altWheel" alt=""></figure>
+  <!-- 24 heures de la meme ville -->
+  <section class="bloc" id="heures" tabindex="-1">
+    <div class="cadre heures-haut">
+      <h2 data-t="skyH" data-split></h2>
+      <p data-t="skyP" data-mots></p>
     </div>
+    <div class="journee" data-journee data-a="altSky" role="img"></div>
+    <div class="cadre heures-bas"><output class="cadran" data-cadran aria-hidden="true"></output><input class="soleil" type="range" min="0" max="1439" step="1" value="360" data-soleil data-a="skyL"></div>
   </section>
 
-  <section class="bloc" id="jeu">
+  <!-- Le jeu et les niveaux : une seule commande, le vrai rendu de chaque niveau -->
+  <section class="bloc" id="jeu" tabindex="-1">
     <div class="cadre">
-      <div class="texte etroit">
-        <h2 data-t="pauseH" data-split></h2>
-        <p data-t="pauseP" data-mots></p>
-      </div>
-      <div class="demo" data-r>
-        <img decoding="async" src="img/pause-1600.webp" srcset="img/pause-800.webp 800w, img/pause-1600.webp 1600w" sizes="(min-width: 1240px) 1180px, 100vw" width="1600" height="1000" loading="lazy" data-a="altPause" alt="">
-        <div class="fenetre" aria-hidden="true">
-          <div class="barre"><span data-t="game"></span><i></i></div>
-          <div class="partie"></div>
+      <h2 data-t="pauseH" data-split></h2>
+      <div class="essai">
+        <div class="demo" data-r>
+          <div class="niveaux" data-niveaux></div>
+          <div class="fenetre" aria-hidden="true"><div class="barre"><span data-t="game"></span><i></i></div><div class="partie"></div></div>
+          <p class="compteur" aria-live="polite"><b data-gpu></b><span data-t="gpuL"></span></p>
         </div>
-        <p class="compteur" aria-live="polite"><b data-gpu>11,4 %</b><span data-t="gpuL"></span></p>
-      </div>
-      <button class="bascule" type="button" aria-pressed="true"><span data-t="pauseOff"></span></button>
-    </div>
-  </section>
-
-  <section class="bloc" id="qualite">
-    <div class="cadre duo">
-      <div class="texte">
-        <h2 data-t="qualH" data-split></h2>
-        <p data-t="qualP" data-mots></p>
-        <p class="note" data-t="qualN" data-r></p>
-      </div>
-      <div class="borne" role="table" data-a="qualT" data-r>
-        <div class="ligne" role="row"><b role="cell" data-t="q1"></b><small role="cell" data-t="q1d"></small><i style="--v:1.8"></i><em role="cell" data-n="1.8"></em></div>
-        <div class="ligne" role="row"><b role="cell" data-t="q2"></b><small role="cell" data-t="q2d"></small><i style="--v:8"></i><em role="cell" data-n="8"></em></div>
-        <div class="ligne" role="row"><b role="cell" data-t="q3"></b><small role="cell" data-t="q3d"></small><i style="--v:11.4"></i><em role="cell" data-n="11.4"></em></div>
-        <div class="ligne" role="row"><b role="cell" data-t="q4"></b><small role="cell" data-t="q4d"></small><i style="--v:42.7"></i><em role="cell" data-n="42.7"></em></div>
-        <div class="ligne zero" role="row"><b role="cell" data-t="q0"></b><small role="cell" data-t="q0d"></small><i style="--v:0"></i><em role="cell" data-n="0"></em></div>
+        <div class="reglages">
+          <p data-t="pauseP" data-mots></p>
+          <div class="choix" role="radiogroup" data-a="qualT" data-choix></div>
+          <p class="note" data-t="qualN"></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="fin" id="telecharger">
+  <section class="fin" id="telecharger" tabindex="-1">
     <div class="fin-img" aria-hidden="true"><img decoding="async" data-px=".06" src="img/aube-2200.webp" srcset="img/aube-800.webp 800w, img/aube-2200.webp 2200w" sizes="100vw" width="2200" height="1000" loading="lazy" alt=""></div>
     <div class="cadre">
       <h2 data-t="getH" data-split></h2>
-      <div class="actions" data-r>
-        <a class="panneau pc" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-windows.exe" data-os="win">
-          <span><b data-t="getWin"></b><small data-t="winMeta"></small></span><svg><use href="#bas"/></svg>
-        </a>
-        <a class="panneau second pc" href="https://github.com/zero1fi/megapole/releases/latest" data-os="lin">
-          <span><b data-t="getLin2"></b><small data-t="linMeta"></small></span><svg><use href="#fl"/></svg>
-        </a>
-        <button class="panneau partage" type="button" hidden><span><b data-t="share"></b><small data-t="mobileP"></small></span><svg><use href="#env"/></svg></button>
+      <div class="voies" data-r>
+        <div class="pc" data-os="win">
+          <a class="bouton" href="https://github.com/zero1fi/megapole/releases/latest/download/Megapole-windows.exe"><span><b data-t="getWin"></b><small data-t="winMeta"></small></span><svg><use href="#bas"/></svg></a>
+          <p data-t="winP"></p>
+        </div>
+        <div class="pc" data-os="lin">
+          <a class="bouton second" href="https://github.com/zero1fi/megapole/releases/latest"><span><b data-t="getLin"></b><small data-t="linMeta"></small></span><svg><use href="#bas"/></svg></a>
+          <p data-t="linP"></p>
+        </div>
+        <button class="bouton partage" type="button" hidden><span><b data-t="share"></b><small data-t="mobileP"></small></span><svg><use href="#env"/></svg></button>
       </div>
-      <div class="infos" data-r>
-        <p data-t="private"></p>
-        <p class="pc" data-t="winP"></p>
-        <p class="pc" data-t="linP"></p>
-        <p><a href="guide.html" data-t="guideLink"></a></p>
-      </div>
+      <p class="prive" data-r><span data-t="private"></span> <a href="guide.html" data-t="guideLink"></a></p>
     </div>
   </section>
 </main>
 
 <footer data-pied></footer>
-<script src="texte.js"></script>
-<script src="ciel.js" defer></script>
-<script src="defile.js" defer></script>
+<script src="texte.js?v=3"></script>
+<script src="ville.js?v=3" defer></script>
+<script src="scenes.js?v=3" defer></script>
+<script src="ciel.js?v=3" defer></script>
+<script src="defile.js?v=3" defer></script>
 </body>
 </html>
